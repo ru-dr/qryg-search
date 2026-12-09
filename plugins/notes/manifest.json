@@ -1,0 +1,22 @@
+{
+  "id": "notes",
+  "name": "Notes",
+  "description": "Quick notes, kept as a Markdown list in ~/.config/qryg-search/notes/notes.md.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "files": ["lines.js", "file.js"],
+  "keyword": "note",
+  "global": false,
+  "position": "bottom",
+  "priority": 60,
+  "icon": "text-editor-symbolic",
+  "completion": false,
+  "learn": false,
+  "examples": [
+    ["buy milk", "Add a note, or find notes with these words"],
+    ["", "Every note, newest first"]
+  ]
+}

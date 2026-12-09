@@ -70,7 +70,9 @@ Every one of those features is a **plugin**. You can turn each one off, give it 
 - **Commands that ask for input**: a bookmark to `https://github.com/{repo}` or `> git clone {url}` shows a field in the bar for each `{name}`
 - **Aliases and command shortcuts**: `tm` opens Terminal, `Super + Alt + C` opens clipboard history, or any shortcut runs a plugin command such as `wm left`
 - **System switches and window tiling**: `dark`, `dnd`, `volume 40` or `wifi` flip Quick Settings; `wm left`, `wm max` or `wm ws 2` move the window you were using
-- **19 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
+- **Timers, notes, to-dos and your calendar**: `timer 25m tea`, `timer 3pm call mum`, `note buy milk`, `todo ship it`, and `cal` for this week's events
+- **A plugin store**: `ext` lists community plugins and installs one after showing what it can do
+- **24 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
 - Filters for Apps, Files, Actions and Clipboard (`Super + 1` to `4`)
 - Row actions: open in a new window, show in folder, copy, bookmark
 - Fast file search with `plocate`, plus recent files and a live view of your home folders. The ⋯ button on a file opens it with another app, moves, copies, renames or trashes it
@@ -147,7 +149,7 @@ A **prefix** limits the search to one plugin. Symbol prefixes work right away (`
 | `=` | Calculator | `= 2pi` |
 | `conv` | Units | `conv 10 km to mi` |
 | `fx` | Currency | `fx 50 usd to inr` |
-| `col` | Colours | `col 0a84ff` |
+| `col` | Colours | `col 0a84ff`, `col pick` picks a colour from the screen |
 | `tz` | Time and world clocks | `tz tokyo` |
 | `gen` | Generators | `gen uuid`, `gen password 32` |
 | `>` | Shell | `> git status` |
@@ -162,6 +164,11 @@ A **prefix** limits the search to one plugin. Symbol prefixes work right away (`
 | `session` | Session | `session` lists every action |
 | `sys` | System switches | `sys dark`, `sys volume 40`, `sys mute` |
 | `wm` | Window management | `wm left`, `wm almost`, `wm next`, `wm ws 2` |
+| `timer` | Timers and reminders | `timer 25m tea`, `timer 3pm call mum` |
+| `note` | Notes | `note buy milk` |
+| `todo` | To-do list | `todo ship it`, `todo` to tick one off |
+| `cal` | Calendar | `cal` for today and the week, `cal standup` |
+| `ext` | Plugin store | `ext`, `ext weather` |
 | `alias` | Aliases | `alias tm = app:org.gnome.Terminal.desktop` |
 
 Prefixes are yours to change, here or in **Preferences → Plugins**:
@@ -213,7 +220,7 @@ QryG reuses GNOME's **search providers** (apps, Settings panels and anything an 
 
 | Comes from GNOME | QryG plugins (bundled) |
 |---|---|
-| Apps, Settings, and app search providers | calc, units, currency, colors, generators, time, session, emoji, processes, shell, web, bookmarks, files, windows, clipboard, snippets, aliases, system, wm |
+| Apps, Settings, and app search providers | calc, units, currency, colors, generators, time, session, emoji, processes, shell, web, bookmarks, files, windows, clipboard, snippets, aliases, system, wm, timers, notes, todo, calendar, store |
 | `qryg source` lists and toggles them | `qryg plugin` lists and toggles them |
 
 ```bash

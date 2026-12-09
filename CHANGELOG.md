@@ -21,6 +21,11 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 - Commands that ask for input: a bookmark with `{name}` placeholders, such as `https://github.com/{repo}` or `> git clone {url}`, shows a field in the bar for each one. `Tab` moves between them and `Enter` runs it, with the values URL encoded or shell quoted as needed. Snippets ask for `{input:Name}` the same way, and plugin results can declare `arguments`
 - File actions: the ⋯ button on a file result, or `f > PATH`, lists Open with…, Move to…, Copy to…, Rename… and Move to the trash. Move, copy and rename ask for the folder or name in the bar and never replace an existing file
 - Plugin API: `api.keyword` and `keepOpen` on row actions
+- Timers plugin (`timer`): `timer 25m tea` or `timer 3pm call mum`, with a notification and a sound when due. Running timers show a countdown, `Enter` cancels one, and they survive a restart of GNOME Shell
+- Notes (`note`) and to-do (`todo`) plugins, kept as Markdown lists in `~/.config/qryg-search/notes`
+- Screen colour picker: `col pick` picks a colour from anywhere on screen, copies it and shows it in the colours preview
+- Calendar plugin (`cal`): today's and the week's events from GNOME's calendar sources, opening GNOME Calendar on that day, or joining the meeting when the title has a Zoom, Meet, Teams, Webex, Whereby or Jitsi link
+- Plugin store (`ext`): browse the community plugin index and install a plugin after reading its details, with the same checks as `qryg plugin install`. List your own plugin with a pull request to `store/index.json`
 - Window management plugin (`wm`): halves, quarters, thirds, maximize, almost maximize, center, restore, fullscreen, always on top, other monitors and `ws 2` for workspaces, for the window you were using. With a command shortcut such as `run:wm left` it tiles without opening QryG
 
 ## 2.2.0 - 2026-10-15

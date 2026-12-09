@@ -1,0 +1,21 @@
+{
+  "id": "todo",
+  "name": "To-do",
+  "description": "A to-do list, kept as a Markdown checklist in ~/.config/qryg-search/notes/todo.md.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "keyword": "todo",
+  "global": false,
+  "position": "bottom",
+  "priority": 60,
+  "icon": "checkbox-checked-symbolic",
+  "completion": false,
+  "learn": false,
+  "examples": [
+    ["buy milk", "Add a to-do, or find one"],
+    ["", "Open to-dos first; Enter ticks one off"]
+  ]
+}
