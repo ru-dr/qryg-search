@@ -13,6 +13,8 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 - Aliases (`alias`): type a short name exactly and its target is the Top Hit. A target opens an app (`app:`) or a bookmark (`bookmark:`), opens QryG with some text (`query:`), or runs the first result of a prefix search (`run:wm left`). The Add an alias button on a result fills one in. Manage them in Preferences → Keyboard or with `qryg alias`
 - Command shortcuts: a global key combination for any alias target, such as `Super + Alt + C` for clipboard history. Set them in Preferences → Keyboard or with `qryg hotkey`
 - Plugin API: `api.setQuery()` and the `keepOpen` result field
+- System plugin (`sys`): every Quick Settings switch with its state, such as dark style, Do Not Disturb, Wi-Fi, Bluetooth and night light, plus `volume 40`, `brightness 70`, muting the sound or microphone, and picking the sound output. Switches from other extensions show up too
+- Window management plugin (`wm`): halves, quarters, thirds, maximize, almost maximize, center, restore, fullscreen, always on top, other monitors and `ws 2` for workspaces, for the window you were using. With a command shortcut such as `run:wm left` it tiles without opening QryG
 
 ## 2.2.0 - 2026-10-15
 
