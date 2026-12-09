@@ -167,6 +167,7 @@ export default class Weather {
 | Member | Purpose |
 |---|---|
 | `api.id`, `api.name`, `api.dir` | The plugin id, name and folder. |
+| `api.keyword` | The plugin's prefix as the user set it, or `null` when it has none. |
 | `api.settings.get(key)`, `.set(key, value)`, `.all()` | Read and write this plugin's [settings](#settings). |
 | `api.settings.onChanged(callback)` | Watch this plugin's settings. `callback(keys)` gets the keys whose values changed. Returns a function that stops watching. Stops by itself on destroy. |
 | `api.cacheDir`, `api.configDir` | `~/.cache/qryg-search/plugins/<id>` and `~/.config/qryg-search/plugins/<id>`, created on first use. |
@@ -453,6 +454,8 @@ When an action is clicked, QryG runs the first of these that exists:
 1. the action's `run()` function (JavaScript only)
 2. its own [effects](#effects)
 3. your plugin's `activate(result, action.id)`
+
+The window closes afterwards, unless the action has `keepOpen: true`, as for one that calls `api.setQuery`.
 
 ## Previews
 

@@ -73,7 +73,7 @@ Every one of those features is a **plugin**. You can turn each one off, give it 
 - **19 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
 - Filters for Apps, Files, Actions and Clipboard (`Super + 1` to `4`)
 - Row actions: open in a new window, show in folder, copy, bookmark
-- Fast file search with `plocate`, plus recent files and a live view of your home folders
+- Fast file search with `plocate`, plus recent files and a live view of your home folders. The ⋯ button on a file opens it with another app, moves, copies, renames or trashes it
 - Opens over fullscreen apps, and `Super + Space` never leaks a key press into the app behind it
 - Uses your system font and follows the light or dark theme, with your own accent colour
 - A full CLI (`qryg`) and a preferences window; every change applies live
@@ -153,7 +153,7 @@ A **prefix** limits the search to one plugin. Symbol prefixes work right away (`
 | `>` | Shell | `> git status` |
 | `?` | Web | `? gnome shell`, `yt lofi` |
 | `*` | Bookmarks | `* docs`, `*+ ~/Projects` adds one, `*+ gh https://github.com/{repo}` asks for a repo |
-| `f` | Files | `f invoice` |
+| `f` | Files | `f invoice`, `f > ~/a.pdf` for open with, move, copy, rename and trash |
 | `win` | Open windows | `win firefox` |
 | `clip` | Clipboard | `clip password` |
 | `:` | Emoji | `:fire`, `:thumbs up` |
