@@ -68,7 +68,8 @@ Every one of those features is a **plugin**. You can turn each one off, give it 
 - **Pastes where you were typing**: `Enter` on an emoji, clipboard item, snippet, generator or calculator result pastes it into the window behind; `Shift + Enter` only copies
 - **Snippets**: `;sig` pastes saved text, with `{date}`, `{time}`, `{clipboard}` and `{cursor}` placeholders
 - **Aliases and command shortcuts**: `tm` opens Terminal, `Super + Alt + C` opens clipboard history, or any shortcut runs a plugin command such as `wm left`
-- **17 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
+- **System switches and window tiling**: `dark`, `dnd`, `volume 40` or `wifi` flip Quick Settings; `wm left`, `wm max` or `wm ws 2` move the window you were using
+- **19 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
 - Filters for Apps, Files, Actions and Clipboard (`Super + 1` to `4`)
 - Row actions: open in a new window, show in folder, copy, bookmark
 - Fast file search with `plocate`, plus recent files and a live view of your home folders
@@ -158,6 +159,8 @@ A **prefix** limits the search to one plugin. Symbol prefixes work right away (`
 | `;` | Snippets | `;sig`, `;+ sig Best wishes` adds one |
 | `kill` | Processes | `kill firefox` |
 | `session` | Session | `session` lists every action |
+| `sys` | System switches | `sys dark`, `sys volume 40`, `sys mute` |
+| `wm` | Window management | `wm left`, `wm almost`, `wm next`, `wm ws 2` |
 | `alias` | Aliases | `alias tm = app:org.gnome.Terminal.desktop` |
 
 Prefixes are yours to change, here or in **Preferences → Plugins**:
@@ -181,7 +184,7 @@ qryg hotkey add super+alt+c query:clip
 qryg hotkey add super+alt+u run:gen uuid           # copy a new UUID without opening QryG
 ```
 
-`run:` runs the first result of a prefix search, so `run:wm left` tiles the focused window without showing anything.
+`run:` runs the first result of a prefix search, so `run:wm left` tiles the focused window without showing anything, and `run:sys dark` flips dark style.
 
 ### Keys
 
