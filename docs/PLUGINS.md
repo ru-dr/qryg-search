@@ -98,6 +98,7 @@ A plugin is shown in normal results when `global` is true. It is always shown wh
 | `category` | no | `"general"` | `"apps"`, `"files"`, `"actions"`, `"clipboard"` or `"general"`. Ties the plugin to a filter button. |
 | `minQueryLength` | no | `1` | The shortest query sent without the prefix. A query with the prefix is always sent, even when empty. |
 | `completion` | no | `true` | Whether the top result's title can fill in the bar as inline completion. |
+| `learn` | no | `true` | Whether QryG remembers which of your results people pick, to put them first next time. Set it to `false` when queries or results may hold something private, such as commands or clipboard text. Results are remembered by their `id`, or by their title when they have none. |
 | `timeout` | no | `1500` | The time limit in milliseconds for each query, and for each script request, from 100 to 10000. |
 | `persistent` | no | `false` | `script` only: keep one process running instead of starting one per request. See [Long-running script plugins](#long-running-script-plugins). |
 | `startupTimeout` | no | `5000` | Persistent `script` only: extra milliseconds allowed while the process starts, from 0 to 30000. |
@@ -170,6 +171,8 @@ export default class Weather {
 | `api.settings.onChanged(callback)` | Watch this plugin's settings. `callback(keys)` gets the keys whose values changed. Returns a function that stops watching. Stops by itself on destroy. |
 | `api.cacheDir`, `api.configDir` | `~/.cache/qryg-search/plugins/<id>` and `~/.config/qryg-search/plugins/<id>`, created on first use. |
 | `api.copy(text)` | Copy to the clipboard. |
+| `api.paste(text, {back})` | Copy `text`, when given, then paste the clipboard into the window that was focused before QryG opened. `back` presses Left that many times afterwards, to leave the cursor inside the pasted text. |
+| `api.pasteWanted()` | `true` when Enter should paste for this plugin: pasting is on, the plugin is in the `paste-plugins` setting, and Shift is not held. Read it as soon as your `run` starts, before awaiting anything. |
 | `api.open(target)` | Open a path or URI with its default app. |
 | `api.spawn(argv, cwd)` | Run a program in the background. |
 | `api.terminal(command)` | Run a shell command in the user's terminal. |
@@ -403,10 +406,15 @@ Effects describe what should happen, so script plugins can act without any API. 
 | Key | Does |
 |---|---|
 | `copy` | Copies the text |
+| `paste` | Copies the text, then pastes it into the window that was focused before QryG opened |
 | `open` | Opens a path, `file://`, `https://` or any URI with its default handler |
 | `exec` | Runs an argv array in the background, without a shell, from the plugin folder |
 | `terminal` | Runs a shell command in the user's terminal, from the home folder |
 | `notify` | Shows a notification |
+
+### Paste on Enter
+
+People choose which plugins paste in Preferences → Plugins, or with `qryg set paste-plugins`. For those plugins, Enter on a result whose only effect is `copy` pastes it instead. `Shift + Enter` always copies, and so does every result when pasting is turned off, so a `paste` effect then becomes a `copy`. Row actions keep doing what they say: an action that copies never pastes.
 
 ## Actions
 

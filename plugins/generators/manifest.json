@@ -13,6 +13,7 @@
   "category": "actions",
   "icon": "dialog-password-symbolic",
   "completion": false,
+  "learn": false,
   "examples": [
     ["uuid", "A random UUID, also without the prefix"],
     ["password 32", "A random password of 32 characters"],

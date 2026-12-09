@@ -17,7 +17,7 @@ SETTING_TYPES = ["bool", "int", "string", "strings", "choice"]
 KNOWN_KEYS = {
     "id", "name", "description", "version", "author", "api", "type", "main", "command", "keyword", "global",
     "position", "priority", "category", "icon", "minQueryLength", "completion", "timeout", "startupTimeout",
-    "persistent", "settings", "toggle", "examples", "files",
+    "persistent", "learn", "settings", "toggle", "examples", "files",
 }
 SETTING_KEYS = {"key", "type", "default", "title", "description", "min", "max", "choices", "gsetting"}
 
@@ -204,7 +204,7 @@ def validate(raw, folder, bundled=False):
             warnings.append(f"{key} must be a whole number of milliseconds; using the default")
         elif key in m and not low <= m[key] <= high:
             warnings.append(f"{key} {m[key]} is outside {low} to {high}; using {clamp(m[key], low, high, 0)}")
-    for key in ("global", "completion", "persistent"):
+    for key in ("global", "completion", "persistent", "learn"):
         if key in m and not isinstance(m[key], bool):
             warnings.append(f"{key} must be true or false")
     for key in ("icon", "description", "version"):
@@ -232,6 +232,7 @@ def validate(raw, folder, bundled=False):
     m["category"] = m.get("category") if m.get("category") in CATEGORIES else "general"
     m["global"] = m.get("global") is not False
     m["completion"] = m.get("completion") is not False
+    m["learn"] = m.get("learn") is not False
     m["persistent"] = kind == "script" and m.get("persistent") is True
     m["api"] = api if is_int(api) else API_VERSION
     m["minQueryLength"] = max(0, m["minQueryLength"]) if is_int(m.get("minQueryLength")) else 1

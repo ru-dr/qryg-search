@@ -8,12 +8,12 @@ import System from 'system';
 import {expandPath, tildify} from '../../lib/core/paths.js';
 import {fetchJson, readText} from '../../lib/plugins/helpers.js';
 import {match} from '../../lib/plugins/match.js';
+import {EFFECT_KEYS} from '../../lib/plugins/effects.js';
 import {copyRow, warningRow} from '../../lib/plugins/rows.js';
 import {matchWords} from '../../lib/plugins/text.js';
 import {coerce} from '../../lib/plugins/values.js';
 
 const MARKER = 'QRYG_SEARCH_HARNESS ';
-const EFFECT_KEYS = ['copy', 'open', 'exec', 'terminal', 'notify'];
 const MAX_RESULTS = 50;
 
 function readInput() {
@@ -67,6 +67,10 @@ function createApi(manifest, values, calls, logs) {
         },
         qrygSearchSettings: null,
         copy: text => record('copy', String(text)),
+        // Outside GNOME Shell there is no window to paste into: Enter copies, as with Shift + Enter.
+        pasteMode: () => 'copy',
+        pasteWanted: () => false,
+        paste: (text, {back = 0} = {}) => record('paste', text === undefined || text === null ? `(clipboard) back ${back}` : String(text)),
         open: target => record('open', target),
         spawn: argv => record('exec', argv),
         terminal: command => record('terminal', command),

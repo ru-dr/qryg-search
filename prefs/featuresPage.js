@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
+import {HISTORY_FILE} from '../lib/core/history.js';
 import {normalizeResultPriority} from '../lib/results/providers.js';
-import {page, group, switchRow, escape, watchSetting} from './widgets.js';
+import {page, group, switchRow, buttonRow, escape, watchSetting} from './widgets.js';
 
 const FEATURES = [
     ['top-hit', 'Top Hit', 'Lift the best match into its own section'],
@@ -13,6 +15,8 @@ const FEATURES = [
     ['row-actions', 'Row actions', 'Buttons on the selected row: bookmark, new window, open folder, copy'],
     ['file-actions', 'Super shortcuts for files', 'Super+Enter shows the file, Super+C copies its path'],
     ['keywords', 'Prefixes', 'Typing a plugin prefix searches only that plugin'],
+    ['learned-ranking', 'Learn from what you pick', 'Results you pick often for a search come first next time'],
+    ['paste', 'Paste into the app behind', 'Enter pastes emoji, clipboard items, snippets and results into the window you were using. Shift+Enter only copies'],
     ['remember-query', 'Remember last search', 'Reopen with the previous query selected'],
     ['bounce', 'Bounce on open', 'A slight spring when it opens'],
     ['calculator-style', 'Answer-first GNOME Calculator', 'Only matters when the GNOME Calculator source is on'],
@@ -65,9 +69,28 @@ function priorityGroup(settings) {
     return result;
 }
 
+function forgetRow() {
+    const row = buttonRow('Learned picks', 'What you picked for each search, kept only on this computer', [{
+        label: 'Forget',
+        onClicked: () => {
+            try {
+                Gio.File.new_for_path(HISTORY_FILE).delete(null);
+            } catch (e) {
+                if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND))
+                    logError(e, 'qryg-search: could not forget learned picks');
+            }
+            row.subtitle = 'Forgotten';
+        },
+    }]);
+    return row;
+}
+
 export function buildFeaturesPage({settings}) {
     return page('Features', 'emblem-system-symbolic', [
-        group('Features', FEATURES.map(([key, title, subtitle]) => switchRow(settings, `feature-${key}`, title, subtitle))),
+        group('Features', [
+            ...FEATURES.map(([key, title, subtitle]) => switchRow(settings, `feature-${key}`, title, subtitle)),
+            forgetRow(),
+        ]),
         priorityGroup(settings),
     ]);
 }
