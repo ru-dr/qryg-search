@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Gio from 'gi://Gio';
 import * as Bookmarks from '../../lib/core/bookmarks.js';
+import {placeholders} from '../../lib/plugins/arguments.js';
 import {capitalize, matchWords} from '../../lib/plugins/text.js';
 
 const ICONS = {
@@ -71,16 +72,19 @@ export default class BookmarksPlugin {
             const label = `${capitalize(kind)} bookmark`;
             const target = b.target;
             const activate = Bookmarks.bookmarkEffects({...b, type: kind});
+            // A target with {name} placeholders asks for them first: https://github.com/{repo}.
+            const asks = placeholders(target);
             rows.push({
                 id: b.name,
                 title: b.name,
-                subtitle: `${label} · ${target}`,
+                subtitle: asks.length > 0 ? `${label} · ${target} · Tab to fill in` : `${label} · ${target}`,
                 icon: ICONS[kind] ?? 'user-bookmarks-symbolic',
                 kind: label,
                 score: query ? score : undefined,
                 copy: target.replace(/^>\s*/, ''),
                 path: kind === 'file' || kind === 'folder' ? this.api.expandPath(target) : undefined,
                 bookmarkName: b.name,
+                arguments: asks,
                 activate,
                 preview: {kind: `${kind} bookmark`, details: [['Target', target], ...(b.tags?.length ? [['Tags', b.tags.join(', ')]] : [])]},
             });
