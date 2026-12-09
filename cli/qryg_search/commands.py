@@ -13,9 +13,10 @@ from .manifest import example_text, guide_problems, load as load_manifest, norma
 from .paths import BOOKMARKS_FILE, CLI_SCRIPT, EXTENSION_DIR, HISTORY_FILE, USER_PLUGINS, USER_STYLES, UUID
 from .plugins import PluginCatalog
 from .runner import resolve_settings, run_js, run_script
-from .settings import Settings, quote
+from .settings import Settings, quote, string_list
 from .sources import SourceCatalog
 from .styles import StyleStore
+from . import targets as T
 from .system import extension_state, is_active, run
 from .ui import CliError, bad, bold, dim, fmt, ok, table, warn
 
@@ -221,6 +222,76 @@ def history(_ctx, args):
         raise CliError(f"could not read {HISTORY_FILE}: {e}") from e
     print(f"{searches} searches learned, in {HISTORY_FILE}")
     print(dim("`qryg history clear` forgets them; `qryg feature learned-ranking off` stops learning"))
+
+
+TARGET_HELP = "a target: app:DESKTOP-ID, bookmark:NAME, query:TEXT or run:TEXT"
+
+
+def _target(words):
+    text = " ".join(words)
+    parsed = T.parse_target(text)
+    if not parsed:
+        raise CliError(f"{text or 'nothing'} is not {TARGET_HELP}")
+    return parsed
+
+
+def _set_list(ctx, key, values):
+    ctx.settings.set_variant(key, string_list(values))
+
+
+@command("alias", "list, add or remove aliases, e.g. qryg alias add tm app:org.gnome.Terminal.desktop",
+         arguments=[("action", {"nargs": "?", "choices": ["list", "add", "remove"]}), ("rest", {"nargs": "*"})])
+def alias(ctx, args):
+    entries = ctx.settings.get("aliases")
+    if args.action in (None, "list"):
+        rows = [(name, f"{kind}:{value}") for name, (kind, value) in filter(None, map(T.split_entry, entries))]
+        table(rows) if rows else print("no aliases yet")
+        print(dim(f"  add one: qryg alias add NAME TARGET, with {TARGET_HELP}"))
+        return
+    if not args.rest:
+        raise CliError(f"name the alias: qryg alias {args.action} NAME")
+    name = args.rest[0]
+    if args.action == "remove":
+        left = T.entries_without(entries, name)
+        if len(left) == len(entries):
+            raise CliError(f"there is no alias {name}")
+        _set_list(ctx, "aliases", left)
+        ok(f"removed the alias {name}")
+        return
+    if not T.valid_alias(name):
+        raise CliError(f"{name} cannot be an alias: use letters, digits, dots, dashes and underscores")
+    target = _target(args.rest[1:])
+    _set_list(ctx, "aliases", T.entries_without(entries, name) + [T.entry(name, target)])
+    ok(f"{name} = {target[0]}:{target[1]}")
+
+
+@command("hotkey", "list, add or remove command shortcuts, e.g. qryg hotkey add super+alt+c query:clip",
+         aliases=["hotkeys"],
+         arguments=[("action", {"nargs": "?", "choices": ["list", "add", "remove"]}), ("rest", {"nargs": "*"})])
+def hotkey(ctx, args):
+    entries = ctx.settings.get("command-hotkeys")
+    if args.action in (None, "list"):
+        rows = [(keys, f"{kind}:{value}") for keys, (kind, value) in filter(None, map(T.split_entry, entries))]
+        table(rows) if rows else print("no command shortcuts yet")
+        print(dim(f"  add one: qryg hotkey add KEYS TARGET, with {TARGET_HELP}"))
+        return
+    if not args.rest:
+        raise CliError(f"name the keys: qryg hotkey {args.action} KEYS")
+    keys = _accelerator(args.rest[0])
+    if args.action == "remove":
+        left = T.entries_without(entries, keys, fold=False)
+        if len(left) == len(entries):
+            raise CliError(f"there is no command shortcut {keys}")
+        _set_list(ctx, "command-hotkeys", left)
+        ok(f"removed {keys}")
+        return
+    if not T.valid_accelerator(keys):
+        raise CliError(f"{keys} needs Super, Ctrl or Alt, such as super+alt+c")
+    target = _target(args.rest[1:])
+    _set_list(ctx, "command-hotkeys", T.entries_without(entries, keys, fold=False) + [T.entry(keys, target)])
+    ok(f"{keys} = {target[0]}:{target[1]}")
+    for where in shortcut_conflicts(keys):
+        warn(f"also bound in {where}")
 
 
 @command("accent", "show or set the accent colour, e.g. #ff375f", arguments=[("value", {"nargs": "?"})])

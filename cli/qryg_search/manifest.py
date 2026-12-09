@@ -17,7 +17,7 @@ SETTING_TYPES = ["bool", "int", "string", "strings", "choice"]
 KNOWN_KEYS = {
     "id", "name", "description", "version", "author", "api", "type", "main", "command", "keyword", "global",
     "position", "priority", "category", "icon", "minQueryLength", "completion", "timeout", "startupTimeout",
-    "persistent", "learn", "settings", "toggle", "examples", "files",
+    "persistent", "learn", "settings", "toggle", "examples", "files", "pinned",
 }
 SETTING_KEYS = {"key", "type", "default", "title", "description", "min", "max", "choices", "gsetting"}
 
@@ -221,6 +221,9 @@ def validate(raw, folder, bundled=False):
     if "toggle" in m and not bundled:
         warnings.append("toggle only works in bundled plugins; it is ignored")
         del m["toggle"]
+    if "pinned" in m and not bundled:
+        warnings.append("pinned only works in bundled plugins; it is ignored")
+    m["pinned"] = bundled and m.get("pinned") is True
     settings = m.get("settings") if isinstance(m.get("settings"), list) else []
     kept = [s if bundled else {k: v for k, v in s.items() if k != "gsetting"}
             for i, s in enumerate(settings) if _check_setting(i, s, warnings, bundled)]

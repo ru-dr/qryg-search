@@ -10,6 +10,9 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 - Paste into the app behind: `Enter` on an emoji, clipboard item, snippet, generator or calculator result pastes it into the window you were using. `Shift + Enter` only copies. Choose which plugins paste in Preferences → Plugins or with `qryg set paste-plugins`
 - Snippets plugin (`;`): saved text pasted by name, with `{date}`, `{time}`, `{datetime}`, `{clipboard}` and `{cursor}` placeholders. Add one with `;+ name text`, or put a `.txt` file in `~/.config/qryg-search/snippets`
 - Plugin API: the `paste` effect, `api.paste()`, `api.pasteWanted()` and the `learn` manifest field
+- Aliases (`alias`): type a short name exactly and its target is the Top Hit. A target opens an app (`app:`) or a bookmark (`bookmark:`), opens QryG with some text (`query:`), or runs the first result of a prefix search (`run:wm left`). The Add an alias button on a result fills one in. Manage them in Preferences → Keyboard or with `qryg alias`
+- Command shortcuts: a global key combination for any alias target, such as `Super + Alt + C` for clipboard history. Set them in Preferences → Keyboard or with `qryg hotkey`
+- Plugin API: `api.setQuery()` and the `keepOpen` result field
 
 ## 2.2.0 - 2026-10-15
 
