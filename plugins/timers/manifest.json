@@ -1,0 +1,24 @@
+{
+  "id": "timers",
+  "name": "Timers",
+  "description": "Timers and reminders with a notification when they are due. They survive a restart of GNOME Shell.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "keyword": "timer",
+  "global": false,
+  "position": "top",
+  "priority": 20,
+  "category": "actions",
+  "icon": "alarm-symbolic",
+  "completion": false,
+  "learn": false,
+  "examples": [
+    ["25m tea", "A 25 minute timer called tea"],
+    ["1h30m", "Durations in h, m and s"],
+    ["3pm call mum", "A reminder at 3 pm, tomorrow if that has passed"],
+    ["", "Running timers, which Enter cancels"]
+  ]
+}

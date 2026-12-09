@@ -1,0 +1,20 @@
+{
+  "id": "calendar",
+  "name": "Calendar",
+  "description": "Today's and the coming week's events from your online accounts and local calendars, as in GNOME's calendar menu.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "keyword": "cal",
+  "global": false,
+  "position": "top",
+  "priority": 30,
+  "icon": "x-office-calendar-symbolic",
+  "completion": false,
+  "examples": [
+    ["", "Today's and upcoming events"],
+    ["standup", "Find an event this week"]
+  ]
+}
