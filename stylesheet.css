@@ -52,6 +52,36 @@
   selection-background-color: rgba(0, 122, 255, 0.25);
   selected-color: #1d1d1f;
 }
+.qryg-search-container .qryg-search-arguments {
+  spacing: 6px;
+  padding-right: 6px;
+}
+.qryg-search-container .qryg-search-bar StEntry.qryg-search-argument,
+.qryg-search-container .qryg-search-bar StEntry.qryg-search-argument:hover,
+.qryg-search-container .qryg-search-bar StEntry.qryg-search-argument:focus {
+  width: 150px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.qryg-search-container .qryg-search-bar StEntry.qryg-search-argument:focus {
+  border-color: rgba(10, 132, 255, 0.8);
+}
+.qryg-search-container .qryg-search-bar StEntry.qryg-search-argument-missing {
+  border-color: rgba(255, 69, 58, 0.9);
+}
+.qryg-search-container.theme-light .qryg-search-bar StEntry.qryg-search-argument,
+.qryg-search-container.theme-light .qryg-search-bar StEntry.qryg-search-argument:hover,
+.qryg-search-container.theme-light .qryg-search-bar StEntry.qryg-search-argument:focus {
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.qryg-search-container.theme-light .qryg-search-bar StEntry.qryg-search-argument:focus {
+  border-color: rgba(0, 122, 255, 0.8);
+}
 .qryg-search-container .qryg-search-ghost {
   font-size: 20px;
   font-weight: 400;
