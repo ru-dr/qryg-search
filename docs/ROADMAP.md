@@ -64,7 +64,7 @@ Size: **S** about half a day · **M** one to two days · **L** several days.
 ### 8. File actions
 
 - **What:** more actions on file results: Move to, Copy to, Move to trash, Open with…, Copy path, Rename.
-- **How:** row actions in the `files` plugin with Gio file operations; Move to and Copy to pick a folder from bookmarks and recent folders.
+- **How:** a ⋯ row action in the `files` plugin opens `f > PATH`, which lists the actions. Move to, Copy to and Rename ask for the folder or name in the bar, through commands that ask for input (7).
 - **Size:** M · **Needs:** nothing
 
 ### 9. Sturdier Copyous link
