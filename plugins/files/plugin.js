@@ -4,6 +4,8 @@ import Gio from 'gi://Gio';
 import St from 'gi://St';
 import {readText} from '../../lib/plugins/helpers.js';
 import {matchWords} from '../../lib/plugins/text.js';
+import {FileActions} from './actions.js';
+import {Mode, modeQuery, parseMode} from './modes.js';
 
 Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
 Gio._promisify(Gio.File.prototype, 'query_info_async');
@@ -136,6 +138,14 @@ export default class FilesPlugin {
         this._plocate = GLib.find_program_in_path('plocate');
         this._recent = new RecentFiles();
         this._fresh = new FreshFiles();
+        this._actions = new FileActions(api);
+    }
+
+    _modeRows(mode, query) {
+        const path = this.api.expandPath(query.path);
+        if (!path.startsWith('/') || !GLib.file_test(path, GLib.FileTest.EXISTS))
+            return [this.api.warningRow('No such file', this.api.tildify(path))];
+        return mode === Mode.OPEN_WITH ? this._actions.openWithRows(path) : this._actions.actionRows(path);
     }
 
     async _locate(terms, cancellable) {
@@ -152,7 +162,10 @@ export default class FilesPlugin {
         }
     }
 
-    async query({query, cancellable}) {
+    async query({query, forced, cancellable}) {
+        const mode = forced ? parseMode(query) : null;
+        if (mode)
+            return this._modeRows(mode.mode, mode);
         const clean = query.split(/\s+/).map(t => t.replace(/[*?[\]\\]/g, '')).filter(Boolean);
         const words = clean.join(' ');
         if (words.length < 2)
@@ -208,6 +221,11 @@ export default class FilesPlugin {
                 bookmark: path,
                 copy: path,
                 activate: {open: path},
+                actions: this.api.keyword ? [{
+                    id: 'more', label: 'More actions: open with, move, copy, rename, trash', icon: 'view-more-symbolic',
+                    keepOpen: true,
+                    run: () => this.api.setQuery(modeQuery(this.api.keyword, Mode.ACTIONS, this.api.tildify(path))),
+                }] : undefined,
                 preview: () => preview(path, this.api.tildify),
             });
         }

@@ -50,6 +50,7 @@ function createApi(manifest, values, calls, logs) {
         id: manifest.id,
         name: manifest.name,
         dir: manifest.dir,
+        keyword: manifest.keyword ?? null,
         get cacheDir() {
             return dir('cache');
         },
