@@ -1,0 +1,25 @@
+{
+  "id": "system",
+  "name": "System",
+  "description": "The switches and sliders of Quick Settings: dark style, Do Not Disturb, Wi-Fi, Bluetooth, night light, volume, microphone, brightness and the sound output.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "keyword": "sys",
+  "position": "top",
+  "priority": 30,
+  "category": "actions",
+  "icon": "emblem-system-symbolic",
+  "minQueryLength": 3,
+  "completion": false,
+  "examples": [
+    ["", "Every switch, with its state"],
+    ["dark", "Turn dark style on or off, also without the prefix"],
+    ["volume 40", "Set the volume to 40%"],
+    ["brightness 70", "Set the screen brightness"],
+    ["mute", "Mute the sound or the microphone"],
+    ["output", "Pick the sound output"]
+  ]
+}
