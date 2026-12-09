@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import argparse
-import sys
 
 from . import VERSION
 from .commands import COMMANDS, Context, status

@@ -16,6 +16,7 @@ schema:
 
 lint:
 	@npx --no-install eslint lib plugins prefs examples cli tests extension.js prefs.js eslint.config.js
+	@python3 -m pyflakes bin/qryg cli scripts tests examples/plugins
 	@echo "lint ok"
 
 test:

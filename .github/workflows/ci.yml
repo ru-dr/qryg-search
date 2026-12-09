@@ -24,7 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Install system tools
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libglib2.0-bin zip
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libglib2.0-bin python3-pyflakes zip
       - name: Install dependencies
         run: npm ci
       - name: Check

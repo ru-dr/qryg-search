@@ -4,6 +4,11 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 
 ## Unreleased
 
+### Fixed
+
+- The shell live preview no longer runs commands that change the system just because they start with an allowlist entry: `ip addr add`, `ip route del`, `date -s` and `hostname newname` are not previewed. Read-only forms such as `ip addr show`, `date -u` and `hostname -f` still are
+- The shell live preview no longer refuses harmless flags that start with `-c`, such as `ls -ct`, and also refuses `find -delete`, `-ok`, `-fprint` and `-fls`
+
 ## 2.2.0 - 2026-10-15
 
 ### Added
