@@ -145,7 +145,7 @@ export default class Weather {
 | Method | Required | Called |
 |---|---|---|
 | `query(ctx)` | yes | For each search. Returns an array of [results](#results), or a Promise of one. |
-| `activate(result, action)` | no | When a result has no `run` or `activate` field. `action` is an action `id` or `null`. Return [effects](#effects) or `null`. |
+| `activate(result, action, values)` | no | When a result has no `run` or `activate` field. `action` is an action `id` or `null`; `values` holds what was typed for the result's [arguments](#results-that-ask-for-input), or is `null`. Return [effects](#effects) or `null`. |
 | `available()` | no | Return `false` to hide the plugin's filter button, for example when a dependency is missing. |
 | `enable()` | no | After loading when the plugin is on, and whenever the user turns it back on. |
 | `disable()` | no | When the user turns the plugin off in preferences or with `qryg plugin disable`. The plugin stays loaded, so free anything heavy here and restore it in `enable()`. |
@@ -250,8 +250,10 @@ The reply is `{"results": [...]}` or a plain array of [results](#results).
 **`activate`** (sent only when the selected result has no `activate` field)
 
 ```json
-{"method": "activate", "result": {"title": "…", "…": "…"}, "action": "notify", "settings": {}}
+{"method": "activate", "result": {"title": "…", "…": "…"}, "action": "notify", "arguments": {"repo": "gnome/gnome-shell"}, "settings": {}}
 ```
+
+`arguments` is `null` unless the result [asks for input](#results-that-ask-for-input).
 
 The reply is an [effects](#effects) object, or `{}`.
 
@@ -358,6 +360,7 @@ Only `title` is required. JavaScript results can also use functions where noted,
 | `kind` | The small line under the title in the preview. Defaults to the plugin name. |
 | `score` | How good a match this is, from 0 to 100. See [Ranking](#ranking). |
 | `keepOpen` | `true` keeps QryG open after `Enter`, for a result that changes the search, such as one calling `api.setQuery`. |
+| `arguments` | Values to ask for before running. See [Results that ask for input](#results-that-ask-for-input). |
 
 Up to 50 results are kept per query. Results with a `score` are sorted by it, highest first. QryG shows the first few, depending on `max-rows`.
 
@@ -369,6 +372,22 @@ Up to 50 results are kept per query. Results with a `score` are sorted by it, hi
 4. copying `copy`, or `path` when there is no `copy`
 
 The window closes afterwards, unless the result has `keepOpen: true`.
+
+### Results that ask for input
+
+A result with `arguments` shows an input field in the bar for each one when it is picked with `Enter` or `Tab`. `Tab` moves between the fields, `Enter` runs the result once the required ones are filled, and `Esc` goes back to the search.
+
+```js
+{
+    title: 'Open a GitHub repository',
+    arguments: ['repo', {name: 'tab', placeholder: 'issues or pulls', optional: true}],
+    activate: {open: 'https://github.com/{repo}/{tab}'},
+}
+```
+
+An entry is a name, or `{name, placeholder, optional}`; up to three are used. The typed values fill the `{name}` placeholders of the result's [effects](#effects): URL encoded in `open` (slashes are kept in the path), shell quoted in `terminal`, and as typed in `copy`, `paste`, `notify` and each `exec` element. A JavaScript `run(values)` gets them as an object, and so does your plugin's `activate(result, action, values)`.
+
+Bookmarks ask for their placeholders the same way, so `*+ gh https://github.com/{repo}` makes a bookmark that asks for a repository.
 
 ## Ranking
 

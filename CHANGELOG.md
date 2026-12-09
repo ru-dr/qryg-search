@@ -14,6 +14,7 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 - Command shortcuts: a global key combination for any alias target, such as `Super + Alt + C` for clipboard history. Set them in Preferences → Keyboard or with `qryg hotkey`
 - Plugin API: `api.setQuery()` and the `keepOpen` result field
 - System plugin (`sys`): every Quick Settings switch with its state, such as dark style, Do Not Disturb, Wi-Fi, Bluetooth and night light, plus `volume 40`, `brightness 70`, muting the sound or microphone, and picking the sound output. Switches from other extensions show up too
+- Commands that ask for input: a bookmark with `{name}` placeholders, such as `https://github.com/{repo}` or `> git clone {url}`, shows a field in the bar for each one. `Tab` moves between them and `Enter` runs it, with the values URL encoded or shell quoted as needed. Snippets ask for `{input:Name}` the same way, and plugin results can declare `arguments`
 - Window management plugin (`wm`): halves, quarters, thirds, maximize, almost maximize, center, restore, fullscreen, always on top, other monitors and `ws 2` for workspaces, for the window you were using. With a command shortcut such as `run:wm left` it tiles without opening QryG
 
 ## 2.2.0 - 2026-10-15
