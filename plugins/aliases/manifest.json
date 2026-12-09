@@ -1,0 +1,23 @@
+{
+  "id": "aliases",
+  "name": "Aliases",
+  "description": "Short names for apps, bookmarks and plugin searches. Type an alias exactly and it is the Top Hit.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "keyword": "alias",
+  "position": "top",
+  "priority": 0,
+  "pinned": true,
+  "icon": "insert-link-symbolic",
+  "completion": false,
+  "learn": false,
+  "examples": [
+    ["", "List every alias"],
+    ["tm = app:org.gnome.Terminal.desktop", "tm opens Terminal"],
+    ["cl = query:clip", "cl opens clipboard history"],
+    ["left = run:wm left", "left runs the first result of \"wm left\""]
+  ]
+}

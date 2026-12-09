@@ -2,7 +2,6 @@
 import Gio from 'gi://Gio';
 import * as Bookmarks from '../../lib/core/bookmarks.js';
 import {capitalize, matchWords} from '../../lib/plugins/text.js';
-import {toUrl} from '../../lib/plugins/url.js';
 
 const ICONS = {
     command: 'utilities-terminal-symbolic',
@@ -71,13 +70,7 @@ export default class BookmarksPlugin {
             const kind = b.type ?? Bookmarks.bookmarkKind(b.target);
             const label = `${capitalize(kind)} bookmark`;
             const target = b.target;
-            let activate;
-            if (kind === 'command')
-                activate = {terminal: target.replace(/^>\s*/, '')};
-            else if (kind === 'site')
-                activate = {open: toUrl(target)};
-            else
-                activate = {open: target};
+            const activate = Bookmarks.bookmarkEffects({...b, type: kind});
             rows.push({
                 id: b.name,
                 title: b.name,

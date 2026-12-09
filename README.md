@@ -67,7 +67,8 @@ Every one of those features is a **plugin**. You can turn each one off, give it 
 - **Learns what you pick**: the result you choose for a search comes first next time, kept only on your computer
 - **Pastes where you were typing**: `Enter` on an emoji, clipboard item, snippet, generator or calculator result pastes it into the window behind; `Shift + Enter` only copies
 - **Snippets**: `;sig` pastes saved text, with `{date}`, `{time}`, `{clipboard}` and `{cursor}` placeholders
-- **16 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
+- **Aliases and command shortcuts**: `tm` opens Terminal, `Super + Alt + C` opens clipboard history, or any shortcut runs a plugin command such as `wm left`
+- **17 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
 - Filters for Apps, Files, Actions and Clipboard (`Super + 1` to `4`)
 - Row actions: open in a new window, show in folder, copy, bookmark
 - Fast file search with `plocate`, plus recent files and a live view of your home folders
@@ -157,6 +158,7 @@ A **prefix** limits the search to one plugin. Symbol prefixes work right away (`
 | `;` | Snippets | `;sig`, `;+ sig Best wishes` adds one |
 | `kill` | Processes | `kill firefox` |
 | `session` | Session | `session` lists every action |
+| `alias` | Aliases | `alias tm = app:org.gnome.Terminal.desktop` |
 
 Prefixes are yours to change, here or in **Preferences → Plugins**:
 
@@ -166,6 +168,20 @@ qryg keyword files /         # files now uses "/"
 qryg keyword windows none    # no prefix
 qryg keyword files default   # back to "f"
 ```
+
+### Aliases and command shortcuts
+
+An **alias** is a short name you type exactly: `tm` makes Terminal the Top Hit. The **Add an alias** button on an app, a bookmark or the first result of a prefix search fills one in; type the name and press `Enter`. A **command shortcut** is a global key combination for the same kind of target. Set both in **Preferences → Keyboard**, or:
+
+```bash
+qryg alias add tm app:org.gnome.Terminal.desktop   # open an app
+qryg alias add docs bookmark:docs                  # open a bookmark
+qryg alias add cl query:clip                       # open QryG with "clip "
+qryg hotkey add super+alt+c query:clip
+qryg hotkey add super+alt+u run:gen uuid           # copy a new UUID without opening QryG
+```
+
+`run:` runs the first result of a prefix search, so `run:wm left` tiles the focused window without showing anything.
 
 ### Keys
 
@@ -283,6 +299,8 @@ qryg set currencies 'USD, EUR, INR'
 qryg set terminal kitty
 qryg feature off bounce preview
 qryg bookmark add docs ~/Documents
+qryg alias add tm app:org.gnome.Terminal.desktop
+qryg hotkey add super+alt+c query:clip
 qryg reset --all
 ```
 
