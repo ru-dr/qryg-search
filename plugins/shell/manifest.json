@@ -15,6 +15,7 @@
   "icon": "utilities-terminal-symbolic",
   "completion": false,
   "timeout": 3000,
+  "learn": false,
   "examples": [
     ["ls -la", "Run a command. Read-only ones show live output"],
     ["git status", "Enter runs it in your terminal"]

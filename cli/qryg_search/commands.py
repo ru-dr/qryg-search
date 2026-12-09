@@ -10,7 +10,7 @@ from .doctor import run_doctor, shortcut_conflicts
 from . import update as updater
 from .install import install, uninstall
 from .manifest import example_text, guide_problems, load as load_manifest, normalize_examples
-from .paths import BOOKMARKS_FILE, CLI_SCRIPT, EXTENSION_DIR, USER_PLUGINS, USER_STYLES, UUID
+from .paths import BOOKMARKS_FILE, CLI_SCRIPT, EXTENSION_DIR, HISTORY_FILE, USER_PLUGINS, USER_STYLES, UUID
 from .plugins import PluginCatalog
 from .runner import resolve_settings, run_js, run_script
 from .settings import Settings, quote
@@ -205,6 +205,22 @@ STYLE_ACTIONS = {
     "path": lambda ctx, args: print(ctx.styles.path(_style_name(args))),
     "dir": lambda _ctx, _args: print(USER_STYLES),
 }
+
+
+@command("history", "show or forget what you picked for each search", arguments=[("action", {"nargs": "?", "choices": ["show", "clear"]})])
+def history(_ctx, args):
+    if args.action == "clear":
+        HISTORY_FILE.unlink(missing_ok=True)
+        ok("forgot every learned pick")
+        return
+    try:
+        searches = len(json.loads(HISTORY_FILE.read_text()).get("queries", {}))
+    except FileNotFoundError:
+        searches = 0
+    except (OSError, ValueError, AttributeError) as e:
+        raise CliError(f"could not read {HISTORY_FILE}: {e}") from e
+    print(f"{searches} searches learned, in {HISTORY_FILE}")
+    print(dim("`qryg history clear` forgets them; `qryg feature learned-ranking off` stops learning"))
 
 
 @command("accent", "show or set the accent colour, e.g. #ff375f", arguments=[("value", {"nargs": "?"})])

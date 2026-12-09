@@ -13,6 +13,7 @@
   "category": "actions",
   "icon": "accessories-calculator-symbolic",
   "completion": false,
+  "learn": false,
   "examples": [
     ["2^10 / 3", "Math, without the prefix too"],
     ["sqrt 2 + pi", "Functions and constants"],

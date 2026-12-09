@@ -16,7 +16,8 @@ MAX_OUTPUT = 512 * 1024
 MAX_RESULTS = 50
 HARNESS = Path(__file__).resolve().parent / "harness.js"
 HARNESS_MARKER = "QRYG_SEARCH_HARNESS "
-EFFECT_KEYS = ("copy", "open", "exec", "terminal", "notify")
+# Mirrors EFFECT_KEYS in lib/plugins/effects.js.
+EFFECT_KEYS = ("copy", "paste", "open", "exec", "terminal", "notify")
 
 
 def coerce(definition, value):

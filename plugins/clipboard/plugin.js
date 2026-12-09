@@ -56,7 +56,12 @@ export default class ClipboardPlugin {
                     kind: e.type ?? 'Clipboard',
                     score: query ? score : undefined,
                     copy: e.content ?? '',
-                    run: () => ext.clipboardManager.copyEntry(e).catch(err => this.api.log(err.message)),
+                    run: () => {
+                        const paste = this.api.pasteWanted();
+                        ext.clipboardManager.copyEntry(e)
+                            .then(() => paste && this.api.paste())
+                            .catch(err => this.api.log(err.message));
+                    },
                     preview: {kind: e.type ?? 'Clipboard', code: truncate(e.content ?? '', PREVIEW_CODE_CHARS), details: [['Copied', when]]},
                 };
             });

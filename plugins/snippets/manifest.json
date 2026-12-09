@@ -1,0 +1,21 @@
+{
+  "id": "snippets",
+  "name": "Snippets",
+  "description": "Text you use often, pasted by name. Placeholders fill in the date, the time, the clipboard and where the cursor goes.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "keyword": ";",
+  "global": false,
+  "position": "bottom",
+  "priority": 70,
+  "icon": "insert-text-symbolic",
+  "completion": false,
+  "examples": [
+    ["sig", "Find a snippet by name or text"],
+    ["+ sig Best wishes,\\nAda", "Add one: a name, then the text. \\n starts a new line"],
+    ["", "List every snippet"]
+  ]
+}
