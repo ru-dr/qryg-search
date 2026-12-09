@@ -2,6 +2,7 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import {copyRow} from '../../lib/plugins/rows.js';
+import {allowedArgv, unsafeCommand} from './allow.js';
 
 Gio._promisify(Gio.InputStream.prototype, 'read_bytes_async');
 Gio._promisify(Gio.Subprocess.prototype, 'wait_async');
@@ -10,8 +11,6 @@ const HOME = GLib.get_home_dir();
 // Keep this below the manifest timeout, so a slow command is stopped and its output shown before the query is cancelled.
 const TIMEOUT_MS = 2000;
 const MAX_CHARS = 6000;
-const UNSAFE_CHARS = /[;|&<>`$\\(){}[\]*?=!#%^]/;
-const UNSAFE_ARG = /^(-o|--output|--files0-from|--exec|-exec|--config|-c)/;
 
 export default class ShellPlugin {
     constructor(api) {
@@ -19,7 +18,7 @@ export default class ShellPlugin {
     }
 
     _argv(command) {
-        if (UNSAFE_CHARS.test(command) || /\bsudo\b/.test(command))
+        if (unsafeCommand(command))
             return null;
         let argv;
         try {
@@ -27,14 +26,7 @@ export default class ShellPlugin {
         } catch {
             return null;
         }
-        if (argv.slice(1).some(a => UNSAFE_ARG.test(a)))
-            return null;
-        const allowed = this.api.settings.get('preview-commands');
-        const ok = allowed.some(entry => {
-            const parts = entry.split(/\s+/).filter(Boolean);
-            return parts.length > 0 && parts.every((p, i) => argv[i] === p);
-        });
-        if (!ok || !GLib.find_program_in_path(argv[0]))
+        if (!allowedArgv(argv, this.api.settings.get('preview-commands')) || !GLib.find_program_in_path(argv[0]))
             return null;
         return argv.map(a => a.replace(/^~(?=\/|$)/, HOME));
     }

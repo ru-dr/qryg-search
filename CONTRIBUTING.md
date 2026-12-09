@@ -8,6 +8,7 @@ Thanks for helping. Bugs, ideas, plugins, styles and pull requests are all welco
 git clone https://github.com/ru-dr/qryg-search.git
 cd qryg-search
 npm install          # ESLint
+# and pyflakes for Python, e.g. dnf install python3-pyflakes or apt install python3-pyflakes
 make link            # install as a symlink to this checkout
 ```
 
