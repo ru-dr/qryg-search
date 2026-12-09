@@ -611,6 +611,24 @@ qryg plugin update weather
 qryg plugin remove weather
 ```
 
+### The plugin store
+
+The `ext` prefix lists the plugins in an index file, by default [`store/index.json`](../store/index.json) in this repository, and installs one inside GNOME Shell: `Enter` on a plugin fetches and checks it the same way, shows the details above in the preview, and only `Enter` on **Install** puts it in place. To list your plugin, open a pull request that adds an entry:
+
+```json
+{
+  "id": "weather",
+  "name": "Weather",
+  "description": "The forecast for a city",
+  "author": "You",
+  "version": "1.0.0",
+  "type": "js",
+  "source": "https://github.com/you/plugins/tree/main/weather"
+}
+```
+
+`source` is anything `qryg plugin install` accepts, and `id` must match the plugin's manifest. Point `qryg set plugin-index-url` at another URL, or a `file://` path, to use your own index.
+
 If a repository has no `manifest.json` at its root, QryG looks one level down and in `plugins/`. One plugin there is installed. If there are several, QryG lists them and asks for the URL of one folder.
 
 Before anything is written, QryG checks the manifest (`id`, `name`, `type`, `main`, and `api` no newer than QryG's) and shows what it is about to install: the name, id, version, author, what the plugin type can do, where it comes from, the folder it goes to, and the plugin it replaces, followed by the warning above with the source to review. It then asks `Install? [y/N]`. Pass `--yes` (`-y`) to skip the question; without a terminal, such as in a script, `--yes` is required. The new copy is built beside the old one and swapped in, so a failed install leaves the old plugin as it was.
