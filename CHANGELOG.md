@@ -4,6 +4,10 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 
 ## Unreleased
 
+### Changed
+
+- `clip` now says when Copyous is missing, turned off, or changed in a way QryG cannot read, with a row to install it, turn it on, or report the problem, instead of showing nothing. Without Copyous's copy method, the text of an entry is still copied
+
 ### Added
 
 - Learned ranking: results you pick often and recently for a search come first next time, within their kind of result. The history stays in `~/.local/state/qryg-search/history.json`, readable only by you. Turn it off in Preferences → Features or with `qryg feature learned-ranking off`, and forget it with `qryg history clear` or the Forget button
@@ -15,6 +19,8 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 - Plugin API: `api.setQuery()` and the `keepOpen` result field
 - System plugin (`sys`): every Quick Settings switch with its state, such as dark style, Do Not Disturb, Wi-Fi, Bluetooth and night light, plus `volume 40`, `brightness 70`, muting the sound or microphone, and picking the sound output. Switches from other extensions show up too
 - Commands that ask for input: a bookmark with `{name}` placeholders, such as `https://github.com/{repo}` or `> git clone {url}`, shows a field in the bar for each one. `Tab` moves between them and `Enter` runs it, with the values URL encoded or shell quoted as needed. Snippets ask for `{input:Name}` the same way, and plugin results can declare `arguments`
+- File actions: the ⋯ button on a file result, or `f > PATH`, lists Open with…, Move to…, Copy to…, Rename… and Move to the trash. Move, copy and rename ask for the folder or name in the bar and never replace an existing file
+- Plugin API: `api.keyword` and `keepOpen` on row actions
 - Window management plugin (`wm`): halves, quarters, thirds, maximize, almost maximize, center, restore, fullscreen, always on top, other monitors and `ws 2` for workspaces, for the window you were using. With a command shortcut such as `run:wm left` it tiles without opening QryG
 
 ## 2.2.0 - 2026-10-15
