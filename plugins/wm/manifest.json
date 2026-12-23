@@ -1,0 +1,24 @@
+{
+  "id": "wm",
+  "name": "Window management",
+  "description": "Tile, maximize, center or move the window you were using: halves, quarters, thirds, other monitors and workspaces.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "keyword": "wm",
+  "position": "top",
+  "priority": 40,
+  "category": "actions",
+  "icon": "view-dual-symbolic",
+  "minQueryLength": 4,
+  "completion": false,
+  "examples": [
+    ["", "Every action, for the window you were using"],
+    ["left", "Left half"],
+    ["max", "Maximize, or almost maximize"],
+    ["next", "Move to the next monitor"],
+    ["ws 3", "Move to workspace 3"]
+  ]
+}
