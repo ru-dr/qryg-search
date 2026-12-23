@@ -16,6 +16,7 @@
   "minQueryLength": 0,
   "completion": false,
   "toggle": "feature-clipboard",
+  "learn": false,
   "examples": [
     ["", "Recent clipboard history"],
     ["password", "Search the history"]

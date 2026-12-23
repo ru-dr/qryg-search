@@ -64,7 +64,10 @@ Every one of those features is a **plugin**. You can turn each one off, give it 
 </table>
 
 - **Top Hit**, inline completion, a preview pane, and a bar icon that follows the selection
-- **15 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
+- **Learns what you pick**: the result you choose for a search comes first next time, kept only on your computer
+- **Pastes where you were typing**: `Enter` on an emoji, clipboard item, snippet, generator or calculator result pastes it into the window behind; `Shift + Enter` only copies
+- **Snippets**: `;sig` pastes saved text, with `{date}`, `{time}`, `{clipboard}` and `{cursor}` placeholders
+- **16 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
 - Filters for Apps, Files, Actions and Clipboard (`Super + 1` to `4`)
 - Row actions: open in a new window, show in folder, copy, bookmark
 - Fast file search with `plocate`, plus recent files and a live view of your home folders
@@ -151,6 +154,7 @@ A **prefix** limits the search to one plugin. Symbol prefixes work right away (`
 | `win` | Open windows | `win firefox` |
 | `clip` | Clipboard | `clip password` |
 | `:` | Emoji | `:fire`, `:thumbs up` |
+| `;` | Snippets | `;sig`, `;+ sig Best wishes` adds one |
 | `kill` | Processes | `kill firefox` |
 | `session` | Session | `session` lists every action |
 
@@ -172,7 +176,8 @@ qryg keyword files default   # back to "f"
 | `Esc` | Clear the filter, then the text, then close |
 | `↑` `↓` | Move through results |
 | `Tab` or `→` | Accept the inline completion |
-| `Enter` | Open or run |
+| `Enter` | Open or run; paste for emoji, clipboard, snippets, generators and the calculator |
+| `Shift + Enter` | Copy instead of pasting |
 | `Ctrl + Enter` | New window of the selected app |
 | `Ctrl + Shift + E` or `Super + Enter` | Show in folder |
 | `Ctrl + Shift + C` or `Super + C` | Copy the path or value |

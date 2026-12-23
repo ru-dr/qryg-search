@@ -157,6 +157,21 @@
       <summary>File actions</summary>
       <description>Super+Enter shows the selected file in Files, Super+C copies its path.</description>
     </key>
+    <key name="feature-learned-ranking" type="b">
+      <default>true</default>
+      <summary>Learn from what you pick</summary>
+      <description>Results you pick often and recently for a query come first next time. Kept in ~/.local/state/qryg-search/history.json; `qryg history clear` forgets it.</description>
+    </key>
+    <key name="feature-paste" type="b">
+      <default>true</default>
+      <summary>Paste into the app behind</summary>
+      <description>Enter on a result from a plugin in paste-plugins pastes it into the window you were using, instead of only copying it. Shift+Enter only copies.</description>
+    </key>
+    <key name="paste-plugins" type="as">
+      <default>['emoji', 'clipboard', 'snippets', 'generators', 'calc']</default>
+      <summary>Plugins that paste</summary>
+      <description>Plugin ids whose results Enter pastes into the window you were using, when Paste into the app behind is on.</description>
+    </key>
     <key name="feature-calculator-style" type="b">
       <default>true</default>
       <summary>Answer-first calculator rows</summary>

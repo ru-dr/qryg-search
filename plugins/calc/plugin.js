@@ -6,8 +6,11 @@ import {copyRow, warningRow} from '../../lib/plugins/rows.js';
 const ICON = 'accessories-calculator-symbolic';
 const DEV_ICON = 'utilities-terminal-symbolic';
 
-function row(title, subtitle, copy, icon = ICON) {
-    return copyRow(title, subtitle, icon, {copy, preview: {kind: subtitle, body: 'Enter copies the result'}});
+const PASTE_HINT = 'Enter pastes the result into the app you were using, Shift + Enter only copies it';
+const COPY_HINT = 'Enter copies the result';
+
+function row(title, subtitle, copy, icon = ICON, hint = COPY_HINT) {
+    return copyRow(title, subtitle, icon, {copy, preview: {kind: subtitle, body: hint}});
 }
 
 export default class CalculatorPlugin {
@@ -18,11 +21,12 @@ export default class CalculatorPlugin {
     query({query, forced}) {
         if (!query)
             return [];
+        const hint = this.api.pasteWanted() ? PASTE_HINT : COPY_HINT;
         const base = E.BASE_CONVERSION.exec(query);
         if (base) {
             try {
                 const {text, copy} = E.toBase(evaluate(base[1]).value, E.baseOf(base[2]));
-                return [row(text, `${base[1]} in ${base[2]}`, copy, DEV_ICON)];
+                return [row(text, `${base[1]} in ${base[2]}`, copy, DEV_ICON, hint)];
             } catch {
                 return [];
             }
@@ -37,11 +41,11 @@ export default class CalculatorPlugin {
         }
         const {value, usedBase, usedBitwise} = result;
         const text = formatNumber(value);
-        const rows = [row(text, `${query} =`, text)];
+        const rows = [row(text, `${query} =`, text, ICON, hint)];
         if ((usedBase || usedBitwise) && Number.isInteger(value) && Number.isFinite(value)) {
             for (const [radix, label] of [[16, 'Hex'], [2, 'Binary'], [8, 'Octal']]) {
                 const {text: digits, copy} = E.toBase(value, radix);
-                rows.push(row(digits, label, copy, DEV_ICON));
+                rows.push(row(digits, label, copy, DEV_ICON, hint));
             }
         }
         return rows;

@@ -4,6 +4,13 @@ All notable changes to QryG Search are listed here. The format follows [Keep a C
 
 ## Unreleased
 
+### Added
+
+- Learned ranking: results you pick often and recently for a search come first next time, within their kind of result. The history stays in `~/.local/state/qryg-search/history.json`, readable only by you. Turn it off in Preferences → Features or with `qryg feature learned-ranking off`, and forget it with `qryg history clear` or the Forget button
+- Paste into the app behind: `Enter` on an emoji, clipboard item, snippet, generator or calculator result pastes it into the window you were using. `Shift + Enter` only copies. Choose which plugins paste in Preferences → Plugins or with `qryg set paste-plugins`
+- Snippets plugin (`;`): saved text pasted by name, with `{date}`, `{time}`, `{datetime}`, `{clipboard}` and `{cursor}` placeholders. Add one with `;+ name text`, or put a `.txt` file in `~/.config/qryg-search/snippets`
+- Plugin API: the `paste` effect, `api.paste()`, `api.pasteWanted()` and the `learn` manifest field
+
 ## 2.2.0 - 2026-10-15
 
 ### Added

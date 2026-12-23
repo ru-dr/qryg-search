@@ -84,6 +84,19 @@ function keywordRow(settings, manifest, onChanged) {
     return row;
 }
 
+function pasteRow(settings, manifest) {
+    const row = new Adw.SwitchRow({
+        title: 'Enter pastes into the app you were using',
+        subtitle: 'Instead of only copying. Shift+Enter still only copies. Needs "Paste into the app behind" in Features',
+        active: settings.get_strv('paste-plugins').includes(manifest.id),
+    });
+    row.connect('notify::active', () => {
+        const others = settings.get_strv('paste-plugins').filter(id => id !== manifest.id);
+        settings.set_strv('paste-plugins', row.active ? [...others, manifest.id] : others);
+    });
+    return row;
+}
+
 function exampleRows(manifest) {
     return manifest.examples.map(example => {
         const row = new Adw.ActionRow({subtitle: escape(example.description)});
@@ -154,6 +167,7 @@ function pluginRow(settings, manifest, status) {
     };
     showKeyword();
     row.add_row(keywordRow(settings, manifest, showKeyword));
+    row.add_row(pasteRow(settings, manifest));
     if (examples.length > 0) {
         const heading = new Adw.ActionRow({title: 'How to use', subtitle: 'Type these in the search bar'});
         row.add_row(heading);
