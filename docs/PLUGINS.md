@@ -180,6 +180,7 @@ export default class Weather {
 | `api.notify(title, body)` | Show a notification. |
 | `api.log(...args)` | Write to the journal, tagged with your id and rate limited. |
 | `api.refresh()` | Search again with the current text, for example when data arrives in the background. |
+| `api.setQuery(text, cursor)` | Replace the text in the bar and keep QryG open. `cursor` is where the cursor goes, `-1` (the default) for the end. |
 | `api.expandPath(path)`, `api.tildify(path)` | Convert between `~/x` and `/home/you/x`. |
 | `api.timeout(ms, fn)` | Run `fn` after `ms` milliseconds. Return `true` from `fn` to run it again. Returns a function that cancels it. |
 | `api.idle(fn)` | Run `fn` when GNOME Shell is idle. Return `true` to run it again. Returns a function that cancels it. |
@@ -356,6 +357,7 @@ Only `title` is required. JavaScript results can also use functions where noted,
 | `bookmark`, `bookmarkName` | Enables `Ctrl + D` and the ☆ button. The target can be a path, URL or `> command`. |
 | `kind` | The small line under the title in the preview. Defaults to the plugin name. |
 | `score` | How good a match this is, from 0 to 100. See [Ranking](#ranking). |
+| `keepOpen` | `true` keeps QryG open after `Enter`, for a result that changes the search, such as one calling `api.setQuery`. |
 
 Up to 50 results are kept per query. Results with a `score` are sorted by it, highest first. QryG shows the first few, depending on `max-rows`.
 
@@ -366,7 +368,7 @@ Up to 50 results are kept per query. Results with a `score` are sorted by it, hi
 3. your plugin's `activate(result, null)`, when it returns at least one [effect](#effects)
 4. copying `copy`, or `path` when there is no `copy`
 
-The window closes afterwards.
+The window closes afterwards, unless the result has `keepOpen: true`.
 
 ## Ranking
 

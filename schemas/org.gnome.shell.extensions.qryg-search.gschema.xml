@@ -172,6 +172,16 @@
       <summary>Plugins that paste</summary>
       <description>Plugin ids whose results Enter pastes into the window you were using, when Paste into the app behind is on.</description>
     </key>
+    <key name="aliases" type="as">
+      <default>[]</default>
+      <summary>Aliases</summary>
+      <description>name|target entries. Typing the name exactly makes the target the Top Hit. Targets: app:DESKTOP-ID, bookmark:NAME, query:TEXT (opens QryG with that text) and run:TEXT (runs the first result of a prefix search). Manage with `qryg alias`.</description>
+    </key>
+    <key name="command-hotkeys" type="as">
+      <default>[]</default>
+      <summary>Command shortcuts</summary>
+      <description>accelerator|target entries, such as &lt;Super&gt;&lt;Alt&gt;c|query:clip. Each is a global shortcut for an alias target. Manage with `qryg hotkey`.</description>
+    </key>
     <key name="feature-calculator-style" type="b">
       <default>true</default>
       <summary>Answer-first calculator rows</summary>

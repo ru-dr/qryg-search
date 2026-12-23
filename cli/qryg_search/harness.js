@@ -78,6 +78,7 @@ function createApi(manifest, values, calls, logs) {
         notify: (title, body = '') => record('notify', `${title} ${body}`.trim()),
         log: (...args) => logs.push(args.map(String).join(' ')),
         refresh: () => record('refresh', true),
+        setQuery: text => record('setQuery', String(text)),
         expandPath,
         tildify,
         timeout: (ms, fn) => {

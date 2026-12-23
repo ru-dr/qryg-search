@@ -97,3 +97,23 @@ class HelperTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TargetTests(unittest.TestCase):
+    def test_targets_match_the_extension_rules(self):
+        from qryg_search import targets as T
+        self.assertEqual(T.parse_target("run: wm left "), ("run", "wm left"))
+        self.assertEqual(T.parse_target("query:clip "), ("query", "clip "))
+        for bad in ("", "app:", "nope:x", ":x", "run:a|b"):
+            self.assertIsNone(T.parse_target(bad), bad)
+        self.assertTrue(T.valid_alias("my-alias.2"))
+        self.assertFalse(T.valid_alias("two words"))
+        self.assertTrue(T.valid_accelerator("<Super><Alt>c"))
+        self.assertFalse(T.valid_accelerator("<Shift>a"))
+
+    def test_entries_replace_by_name(self):
+        from qryg_search import targets as T
+        entries = ["tm|app:a.desktop", "cl|query:clip"]
+        self.assertEqual(T.entries_without(entries, "TM"), ["cl|query:clip"])
+        self.assertEqual(T.entries_without(["<Super>a|run:x"], "<super>a", fold=False), ["<Super>a|run:x"])
+        self.assertEqual(T.entry("tm", ("app", "b.desktop")), "tm|app:b.desktop")
