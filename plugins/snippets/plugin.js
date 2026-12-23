@@ -2,7 +2,7 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import {PREVIEW_CODE_CHARS, matchWords, truncate} from '../../lib/plugins/text.js';
-import {PLACEHOLDERS, expand, isSnippetFile, nameFromFile, parseAdd, usesClipboard, validName} from './expand.js';
+import {PLACEHOLDERS, expand, inputs, isSnippetFile, nameFromFile, parseAdd, usesClipboard, validName} from './expand.js';
 
 const DIR = GLib.build_filenamev([GLib.get_user_config_dir(), 'qryg-search', 'snippets']);
 const ICON = 'insert-text-symbolic';
@@ -50,14 +50,14 @@ export default class SnippetsPlugin {
         this.api = api;
     }
 
-    async _fill(text) {
-        return expand(text, {now: new Date(), clipboard: usesClipboard(text) ? await readClipboard() : ''});
+    async _fill(text, answers = {}) {
+        return expand(text, {now: new Date(), clipboard: usesClipboard(text) ? await readClipboard() : '', answers});
     }
 
     // Read pasteWanted before awaiting the clipboard, while QryG still knows whether Shift was held.
-    _insert(text) {
+    _insert(text, answers) {
         const paste = this.api.pasteWanted();
-        this._fill(text).then(filled => {
+        this._fill(text, answers).then(filled => {
             if (paste)
                 this.api.paste(filled.text, {back: filled.back});
             else
@@ -74,7 +74,8 @@ export default class SnippetsPlugin {
             icon: ICON,
             kind: 'Snippet',
             score,
-            run: () => this._insert(snippet.text),
+            arguments: inputs(snippet.text),
+            run: answers => this._insert(snippet.text, answers),
             actions: [
                 {
                     id: 'copy', label: 'Copy', icon: 'edit-copy-symbolic',

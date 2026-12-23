@@ -7,7 +7,11 @@ export const PLACEHOLDERS = [
     ['{datetime}', 'Both, like 2026-12-08 14:05'],
     ['{clipboard}', 'What is on the clipboard'],
     ['{cursor}', 'Where the cursor ends up after pasting'],
+    ['{input:Name}', 'Asks for a value in the bar before pasting'],
 ];
+
+const INPUT = /\{input:([^{}]{1,24})\}/g;
+const MAX_INPUTS = 3;
 
 const NAME = /^[\w][\w .-]{0,63}$/u;
 const pad = n => String(n).padStart(2, '0');
@@ -22,13 +26,31 @@ function characters(text) {
     return [...text].length;
 }
 
+// The names of {input:Name} placeholders, in order and without repeats.
+export function inputs(text) {
+    const names = [];
+    for (const m of text.matchAll(INPUT)) {
+        const name = m[1].trim();
+        if (name && !names.includes(name))
+            names.push(name);
+    }
+    return names.slice(0, MAX_INPUTS);
+}
+
 // `back` is how many times to press Left after pasting to reach {cursor}. Only the first {cursor} counts.
-export function expand(text, {now = new Date(), clipboard = ''} = {}) {
+// `answers` holds what was typed for each {input:Name}.
+export function expand(text, {now = new Date(), clipboard = '', answers = {}} = {}) {
     const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     const time = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
     const values = {date, time, datetime: `${date} ${time}`, clipboard, cursor: ''};
     // Each part is filled on its own, so a "{cursor}" inside the clipboard text stays as it is.
-    const fill = part => part.replace(/\{(date|time|datetime|clipboard|cursor)\}/g, (_match, name) => values[name]);
+    // One pass, so typed answers and the clipboard are pasted as they are, never filled in themselves.
+    const fill = part => part.replace(/\{input:([^{}]{1,24})\}|\{(date|time|datetime|clipboard|cursor)\}/g,
+        (match, input, name) => {
+            if (name)
+                return values[name];
+            return Object.hasOwn(answers, input.trim()) ? String(answers[input.trim()]) : match;
+        });
     const at = text.indexOf('{cursor}');
     if (at < 0)
         return {text: fill(text), back: 0};

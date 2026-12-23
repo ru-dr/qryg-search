@@ -66,7 +66,8 @@ Every one of those features is a **plugin**. You can turn each one off, give it 
 - **Top Hit**, inline completion, a preview pane, and a bar icon that follows the selection
 - **Learns what you pick**: the result you choose for a search comes first next time, kept only on your computer
 - **Pastes where you were typing**: `Enter` on an emoji, clipboard item, snippet, generator or calculator result pastes it into the window behind; `Shift + Enter` only copies
-- **Snippets**: `;sig` pastes saved text, with `{date}`, `{time}`, `{clipboard}` and `{cursor}` placeholders
+- **Snippets**: `;sig` pastes saved text, with `{date}`, `{time}`, `{clipboard}`, `{cursor}` and `{input:Name}` placeholders
+- **Commands that ask for input**: a bookmark to `https://github.com/{repo}` or `> git clone {url}` shows a field in the bar for each `{name}`
 - **Aliases and command shortcuts**: `tm` opens Terminal, `Super + Alt + C` opens clipboard history, or any shortcut runs a plugin command such as `wm left`
 - **System switches and window tiling**: `dark`, `dnd`, `volume 40` or `wifi` flip Quick Settings; `wm left`, `wm max` or `wm ws 2` move the window you were using
 - **19 bundled plugins**, each with a prefix and a built-in usage guide: type a prefix on its own to see how it works
@@ -151,7 +152,7 @@ A **prefix** limits the search to one plugin. Symbol prefixes work right away (`
 | `gen` | Generators | `gen uuid`, `gen password 32` |
 | `>` | Shell | `> git status` |
 | `?` | Web | `? gnome shell`, `yt lofi` |
-| `*` | Bookmarks | `* docs`, `*+ ~/Projects` adds one |
+| `*` | Bookmarks | `* docs`, `*+ ~/Projects` adds one, `*+ gh https://github.com/{repo}` asks for a repo |
 | `f` | Files | `f invoice` |
 | `win` | Open windows | `win firefox` |
 | `clip` | Clipboard | `clip password` |
@@ -195,6 +196,7 @@ qryg hotkey add super+alt+u run:gen uuid           # copy a new UUID without ope
 | `Esc` | Clear the filter, then the text, then close |
 | `↑` `↓` | Move through results |
 | `Tab` or `→` | Accept the inline completion |
+| `Tab` on a result that asks for input | Show its fields; `Tab` moves between them, `Enter` runs it, `Esc` leaves them |
 | `Enter` | Open or run; paste for emoji, clipboard, snippets, generators and the calculator |
 | `Shift + Enter` | Copy instead of pasting |
 | `Ctrl + Enter` | New window of the selected app |
@@ -211,7 +213,7 @@ QryG reuses GNOME's **search providers** (apps, Settings panels and anything an 
 
 | Comes from GNOME | QryG plugins (bundled) |
 |---|---|
-| Apps, Settings, and app search providers | calc, units, currency, colors, generators, time, session, emoji, processes, shell, web, bookmarks, files, windows, clipboard |
+| Apps, Settings, and app search providers | calc, units, currency, colors, generators, time, session, emoji, processes, shell, web, bookmarks, files, windows, clipboard, snippets, aliases, system, wm |
 | `qryg source` lists and toggles them | `qryg plugin` lists and toggles them |
 
 ```bash
