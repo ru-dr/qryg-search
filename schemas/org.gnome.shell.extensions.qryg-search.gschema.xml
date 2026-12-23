@@ -182,6 +182,11 @@
       <summary>Command shortcuts</summary>
       <description>accelerator|target entries, such as &lt;Super&gt;&lt;Alt&gt;c|query:clip. Each is a global shortcut for an alias target. Manage with `qryg hotkey`.</description>
     </key>
+    <key name="plugin-index-url" type="s">
+      <default>'https://raw.githubusercontent.com/ru-dr/qryg-search/main/store/index.json'</default>
+      <summary>Plugin index</summary>
+      <description>URL of the JSON index of community plugins that the ext prefix lists. A file:// URL works too.</description>
+    </key>
     <key name="feature-calculator-style" type="b">
       <default>true</default>
       <summary>Answer-first calculator rows</summary>

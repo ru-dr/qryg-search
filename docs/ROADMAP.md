@@ -117,11 +117,11 @@ Postponed, not dropped.
 
 ## Order
 
-| Step | Features | Pull request |
+| Step | Features | Status |
 |---|---|---|
-| 1 | Learned ranking, paste, snippets | one PR |
-| 2 | Aliases and hotkeys | one PR |
-| 3 | System toggles, window management | one PR each |
-| 4 | Commands that ask for input | one PR |
-| 5 | File actions, sturdier Copyous link | one PR each |
-| 6 | Timers, notes, colour picker, calendar, store | as time allows |
+| 1 | Learned ranking, paste, snippets | Built |
+| 2 | Aliases and hotkeys | Built |
+| 3 | System toggles, window management | Built |
+| 4 | Commands that ask for input | Built |
+| 5 | File actions, sturdier Copyous link | Built; asking Copyous upstream for a public API is still to do |
+| 6 | Timers, notes, colour picker, calendar, store | Built. The calendar shows only titles and times, as GNOME Shell's event source shares nothing more, so meetings are joined from links in the title. The store installs from the launcher; Preferences has no store page yet |

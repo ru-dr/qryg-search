@@ -1,0 +1,31 @@
+{
+  "id": "store",
+  "name": "Plugin store",
+  "description": "Browse and install community plugins from the QryG plugin index. Installing shows what the plugin can do and asks first.",
+  "version": "1.0.0",
+  "author": "QryG Search",
+  "api": 1,
+  "type": "js",
+  "main": "plugin.js",
+  "files": ["index.js"],
+  "keyword": "ext",
+  "global": false,
+  "position": "bottom",
+  "priority": 50,
+  "icon": "system-software-install-symbolic",
+  "completion": false,
+  "learn": false,
+  "examples": [
+    ["", "Every plugin in the index"],
+    ["files", "Find a plugin"]
+  ],
+  "settings": [
+    {
+      "key": "index-url",
+      "type": "string",
+      "title": "Plugin index",
+      "description": "URL of the index file listing plugins",
+      "gsetting": "plugin-index-url"
+    }
+  ]
+}

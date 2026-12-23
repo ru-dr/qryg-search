@@ -17,6 +17,7 @@
     ["#0a84ff", "Every format, a spectrum and contrast. #0a84ff works without the prefix"],
     ["0a84ff", "Hex without the #"],
     ["rgb(10 132 255)", "rgb() and rgba()"],
-    ["hsl(210 100% 52%)", "hsl() and hsla()"]
+    ["hsl(210 100% 52%)", "hsl() and hsla()"],
+    ["pick", "Pick a colour from anywhere on the screen"]
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "hello",
+      "name": "Hello",
+      "description": "The smallest possible JavaScript plugin. A starting point for your own.",
+      "author": "QryG Search",
+      "version": "1.0.0",
+      "type": "js",
+      "source": "https://github.com/ru-dr/qryg-search/tree/main/examples/plugins/hello"
+    },
+    {
+      "id": "fd-files",
+      "name": "fd Files",
+      "description": "File search with fd instead of plocate. Needs fd installed.",
+      "author": "QryG Search",
+      "version": "1.0.0",
+      "type": "script",
+      "source": "https://github.com/ru-dr/qryg-search/tree/main/examples/plugins/fd-files"
+    }
+  ]
+}
